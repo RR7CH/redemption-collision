@@ -468,6 +468,43 @@ button {
   gap: 16px;
 }
 
+.hero-booking {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+}
+
+.hero-booking-header {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.hero-booking-header h2 {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--color-light);
+}
+
+.hero-booking-header p {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--color-gray);
+}
+
+.hero-booking-widget {
+  width: 100%;
+}
+
+.hero-booking-widget .booking-button.anywhere-book-now-button {
+  width: 100%;
+  max-width: 320px;
+}
+
 .form-group {
   display: flex;
   flex-direction: column;
@@ -2809,41 +2846,8 @@ button {
   background: var(--color-blue);
   color: #fff;
 }
-.hero-action-text {
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #fff;
-}
 .hero-action-link:hover {
   transform: translateY(-1px);
-}
-
-.sms-photo-btn {
-  display: none;
-  background: #1244c8;
-  color: #fff;
-  padding: 12px 24px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: 600;
-  max-width: 320px;
-  text-align: center;
-}
-
-.sms-response-note {
-  display: none;
-  font-size: 0.75rem;
-  color: #888;
-  margin-top: 6px;
-}
-
-@media (max-width: 767px) {
-  .sms-photo-btn {
-    display: block;
-  }
-
-  .sms-response-note {
-    display: block;
-  }
 }
 
 /* =========================================
