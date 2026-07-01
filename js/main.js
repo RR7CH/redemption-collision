@@ -3,6 +3,9 @@ const toggle = document.querySelector(".mobile-toggle");
 const nav = document.querySelector(".main-nav");
 
 if (toggle && nav) {
+  if (!nav.id) nav.id = "primary-navigation";
+  toggle.setAttribute("aria-controls", nav.id);
+
   toggle.addEventListener("click", () => {
     const open = nav.classList.toggle("open");
     toggle.setAttribute("aria-expanded", open);
@@ -19,9 +22,20 @@ if (toggle && nav) {
 }
 
 // Services dropdown toggle (mobile tap, desktop hover via CSS)
-const dropdown = document.querySelector(".nav-dropdown");
-const dropdownTrigger = document.querySelector(".nav-dropdown-trigger");
+const dropdown = document.querySelector(".main-nav .nav-dropdown");
+const dropdownTrigger = dropdown?.querySelector(".nav-dropdown-trigger");
+const dropdownMenu = dropdown?.querySelector(".nav-dropdown-menu");
 if (dropdown && dropdownTrigger) {
+  if (dropdownMenu && !dropdownMenu.id) dropdownMenu.id = "services-menu";
+  dropdownTrigger.setAttribute("aria-haspopup", "true");
+  dropdownTrigger.setAttribute("aria-expanded", "false");
+  if (dropdownMenu) dropdownTrigger.setAttribute("aria-controls", dropdownMenu.id);
+
+  const setDropdownOpen = (open) => {
+    dropdown.classList.toggle("open", open);
+    dropdownTrigger.setAttribute("aria-expanded", String(open));
+  };
+
   dropdownTrigger.addEventListener("click", (e) => {
     // Only intercept on mobile (when mobile-toggle is visible)
     const isMobile =
@@ -29,10 +43,62 @@ if (dropdown && dropdownTrigger) {
         .display !== "none";
     if (isMobile) {
       e.preventDefault();
-      dropdown.classList.toggle("open");
+      setDropdownOpen(!dropdown.classList.contains("open"));
     }
   });
+
+  dropdown.addEventListener("focusin", () => {
+    dropdownTrigger.setAttribute("aria-expanded", "true");
+  });
+
+  dropdown.addEventListener("focusout", (e) => {
+    if (!dropdown.contains(e.relatedTarget)) setDropdownOpen(false);
+  });
+
+  dropdown.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    setDropdownOpen(false);
+    dropdownTrigger.focus();
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!dropdown.contains(e.target)) setDropdownOpen(false);
+  });
+
+  window.addEventListener("resize", () => {
+    const isMobile =
+      window.getComputedStyle(document.querySelector(".mobile-toggle"))
+        .display !== "none";
+    if (!isMobile) setDropdownOpen(false);
+  });
 }
+
+// Add a consistent keyboard bypass and main landmark across static pages.
+const siteHeader = document.querySelector(".site-header");
+const mainContent =
+  document.querySelector("main") ||
+  document.getElementById("main-content") ||
+  siteHeader?.nextElementSibling;
+
+if (siteHeader && mainContent) {
+  if (!mainContent.id) mainContent.id = "main-content";
+  if (mainContent.tagName !== "MAIN") mainContent.setAttribute("role", "main");
+
+  const skipLink = document.createElement("a");
+  skipLink.className = "skip-link";
+  skipLink.href = `#${mainContent.id}`;
+  skipLink.textContent = "Skip to main content";
+  document.body.insertBefore(skipLink, siteHeader);
+}
+
+document.querySelectorAll(".main-nav a.active").forEach((link) => {
+  link.setAttribute("aria-current", "page");
+});
+
+document.querySelectorAll("#page-video-bg video").forEach((video) => {
+  video.setAttribute("aria-hidden", "true");
+  video.setAttribute("tabindex", "-1");
+});
 
 // FAQ accordions: keep one answer open at a time.
 document.querySelectorAll("[data-faq-accordion]").forEach((accordion) => {

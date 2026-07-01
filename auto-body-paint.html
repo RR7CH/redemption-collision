@@ -100,6 +100,56 @@
         "description": "Auto body repair and paint matching in Humble, TX for dents, scratches, bumper damage, panel repair, and repainting."
       }
     </script>
+
+    <!-- FAQPage JSON-LD -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can you match my car's exact paint color?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Redemption uses your vehicle's factory color code for the paint mix and blends adjacent panels to ensure the repair matches under different light conditions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does auto body paint work take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most single-panel paint repairs take 2–4 business days. Full repaints or multi-panel repairs take longer. Thomas will give a clearer timeline after reviewing the vehicle."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does paint repair go through insurance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If the damage was caused by a covered event (accident, hail, vandalism), it typically goes through insurance. Thomas can help you understand what the claim covers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I finance auto body paint work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Financing up to $5,000 is available through Snap Finance. Checking your rate has no credit impact."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an appointment for a paint estimate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No appointment is needed to start. Upload damage photos online and Thomas calls back within 2 hours."
+            }
+          }
+        ]
+      }
+    </script>
     <!-- Google tag (gtag.js) -->
     <script
       async
@@ -129,7 +179,7 @@
         <a href="index.html" class="logo logo-wrap">
           <img
             src="images/logo.png"
-            alt="Redemption Collision Center Logo"
+            alt="Redemption Collision Center"
             width="80"
             height="80"
             class="logo-img"
@@ -165,7 +215,7 @@
           </div>
           <a href="about.html">About</a>
           <a href="contact.html">Contact</a>
-          <a href="tel:3464715322" class="nav-phone">
+          <a href="tel:+13464715322" class="nav-phone">
             <svg
               width="16"
               height="16"
@@ -286,7 +336,7 @@
               </li>
             </ul>
             <div style="margin-top: 2rem">
-              <a href="tel:3464715322" class="btn btn-primary btn-lg">
+              <a href="tel:+13464715322" class="btn btn-primary btn-lg">
                 Call Now: (346) 471-5322
               </a>
             </div>
@@ -494,6 +544,116 @@
           </div>
         </section>
 
+        <!-- Related Services -->
+        <section
+          class="related-services"
+          aria-labelledby="paint-related-title"
+          style="padding: 48px 0 64px; background: #0d0d0d"
+        >
+          <div class="container">
+            <h2
+              id="paint-related-title"
+              style="
+                color: #fff;
+                font-size: 20px;
+                font-weight: 700;
+                margin-bottom: 24px;
+                text-align: center;
+              "
+            >
+              Other Services at Redemption
+            </h2>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 16px;
+                max-width: 760px;
+                margin: 0 auto;
+              "
+            >
+              <a
+                href="/collision-repair.html"
+                style="
+                  display: block;
+                  background: #1c1c1c;
+                  border: 1px solid #2a2a2a;
+                  border-radius: 10px;
+                  padding: 20px;
+                  text-decoration: none;
+                "
+              >
+                <div style="font-size: 22px; margin-bottom: 8px">🔧</div>
+                <div
+                  style="
+                    color: #fff;
+                    font-weight: 600;
+                    font-size: 15px;
+                    margin-bottom: 6px;
+                  "
+                >
+                  Collision Repair
+                </div>
+                <div style="color: #888; font-size: 13px">
+                  All damage levels. Thomas personally oversees every repair.
+                </div>
+              </a>
+              <a
+                href="/insurance-claims.html"
+                style="
+                  display: block;
+                  background: #1c1c1c;
+                  border: 1px solid #2a2a2a;
+                  border-radius: 10px;
+                  padding: 20px;
+                  text-decoration: none;
+                "
+              >
+                <div style="font-size: 22px; margin-bottom: 8px">🛡️</div>
+                <div
+                  style="
+                    color: #fff;
+                    font-weight: 600;
+                    font-size: 15px;
+                    margin-bottom: 6px;
+                  "
+                >
+                  Insurance Claims
+                </div>
+                <div style="color: #888; font-size: 13px">
+                  We work with all major carriers. Thomas handles the paperwork.
+                </div>
+              </a>
+              <a
+                href="/#financing"
+                style="
+                  display: block;
+                  background: #1c1c1c;
+                  border: 1px solid #2a2a2a;
+                  border-radius: 10px;
+                  padding: 20px;
+                  text-decoration: none;
+                "
+              >
+                <div style="font-size: 22px; margin-bottom: 8px">💳</div>
+                <div
+                  style="
+                    color: #fff;
+                    font-weight: 600;
+                    font-size: 15px;
+                    margin-bottom: 6px;
+                  "
+                >
+                  Financing Available
+                </div>
+                <div style="color: #888; font-size: 13px">
+                  Up to $5,000 via Snap Finance. No credit impact to check rate.
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+
         <!-- CTA -->
         <div
           style="
@@ -520,7 +680,7 @@
               flex-wrap: wrap;
             "
           >
-            <a href="tel:3464715322" class="btn btn-primary btn-lg">
+            <a href="tel:+13464715322" class="btn btn-primary btn-lg">
               <svg
                 width="18"
                 height="18"
@@ -683,7 +843,7 @@
           <h3>Contact Us</h3>
           <address>
             <p>3975 Atascocita Way<br />Humble, TX 77396</p>
-            <p><a href="tel:3464715322">(346) 471-5322</a></p>
+            <p><a href="tel:+13464715322">(346) 471-5322</a></p>
             <p>
               <a href="mailto:redemptioncollisioncenter@gmail.com"
                 >redemptioncollisioncenter@gmail.com</a

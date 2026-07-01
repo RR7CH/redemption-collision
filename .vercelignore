@@ -1,0 +1,15 @@
+.DS_Store
+.agents/
+.omc/
+docs/
+graphify-out/
+services-check.png
+check-battery.png
+check-collision.png
+check-home.png
+check-lockout.png
+check-mechanical.png
+final-mech.png
+preview-lockout-door.png
+preview-lockout-door2.png
+preview-lockout-realistic.png
