@@ -249,16 +249,11 @@
           <h2 class="form-card-title">Get a Free Estimate</h2>
           <p class="form-card-sub">Quick response · No pressure</p>
           <form
-            action="https://formspree.io/f/xrewgngd"
+            action="https://hooks.zapier.com/hooks/catch/28121194/4uyjb3h/"
             method="POST"
             enctype="multipart/form-data"
             class="estimate-form"
           >
-            <input
-              type="hidden"
-              name="_subject"
-              value="New quick estimate request from Redemption Collision Center"
-            />
             <input
               type="hidden"
               name="form_source"
@@ -422,37 +417,6 @@
               Request Free Estimate →
             </button>
           </form>
-          <div class="hero-booking" aria-labelledby="booking-title">
-            <div class="hero-booking-header">
-              <h2 id="booking-title">Book Your Appointment Online</h2>
-              <p>Free estimate appointments available 7 days a week</p>
-            </div>
-            <div class="booking-widget hero-booking-widget">
-              <script
-                id="anywhere_book_now_script"
-                src="https://assets.setmore.com/integration/book-now/live/v1/anywhere-book-now.js"
-              ></script>
-              <button
-                id="Anywhere_button_iframe"
-                class="anywhere-book-now-button booking-button"
-                style="
-                  background-color: #000;
-                  color: #fff;
-                  border: none;
-                  padding: 12px 18px;
-                  font-size: 14px;
-                  font-weight: 600;
-                  border-radius: 6px;
-                  cursor: pointer;
-                "
-                data-booking-url="https://redemptioncollision.setmore.com"
-                data-new-tab="false"
-                type="button"
-              >
-                Book now
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -1598,8 +1562,10 @@
 
     <script src="js/main.js"></script>
     <script>
-      // Form submit feedback — loading → success/error
+      // Form submit — sends to Zapier webhook (multipart, supports photo uploads)
       (function () {
+        const ZAPIER_WEBHOOK_URL =
+          "https://hooks.zapier.com/hooks/catch/28121194/4uyjb3h/";
         const form = document.querySelector(".estimate-form");
         if (!form) return;
         const btn = form.querySelector(".form-submit-btn");
@@ -1607,59 +1573,35 @@
         const tcpaError = form.querySelector("#tcpa-error");
         const fileSizeLimit = 25 * 1024 * 1024;
         const totalFileSizeLimit = 100 * 1024 * 1024;
-        const submitWithFormspreeCaptcha = () => {
-          HTMLFormElement.prototype.submit.call(form);
-        };
-        const getSelectedFiles = () => {
-          return Array.from(
-            form.querySelectorAll('input[type="file"]'),
-          ).flatMap((input) => Array.from(input.files || []));
-        };
+
+        const getSelectedFiles = () =>
+          Array.from(form.querySelectorAll('input[type="file"]')).flatMap(
+            (input) => Array.from(input.files || []),
+          );
+
         const selectedFileError = () => {
           const files = getSelectedFiles();
-          const oversized = files.find((file) => file.size > fileSizeLimit);
-          const totalSize = files.reduce((total, file) => total + file.size, 0);
-          if (oversized) {
+          if (files.find((f) => f.size > fileSizeLimit))
             return "Each photo must be 25 MB or smaller.";
-          }
-          if (files.length > 10 || totalSize > totalFileSizeLimit) {
+          if (
+            files.length > 10 ||
+            files.reduce((t, f) => t + f.size, 0) > totalFileSizeLimit
+          )
             return "Upload up to 10 photos, 100 MB total.";
-          }
           return "";
         };
+
         const showTcpaError = () => {
           if (!tcpaConsent || !tcpaError) return;
           tcpaError.style.display = "block";
           tcpaConsent.scrollIntoView({ behavior: "smooth", block: "center" });
           tcpaConsent.focus({ preventScroll: true });
         };
+
         const hideTcpaError = () => {
-          if (tcpaError) {
-            tcpaError.style.display = "none";
-          }
+          if (tcpaError) tcpaError.style.display = "none";
         };
-        const readFormspreeError = async (res) => {
-          try {
-            const data = await res.json();
-            if (data.error) return data.error;
-            if (Array.isArray(data.errors)) {
-              return data.errors.map((error) => error.message).join(" ");
-            }
-          } catch (err) {
-            try {
-              return await res.text();
-            } catch (textErr) {
-              return "";
-            }
-          }
-          return "";
-        };
-        const needsHostedCaptcha = (status, message) => {
-          return (
-            (status === 401 || status === 403) &&
-            /captcha|recaptcha|custom key/i.test(message)
-          );
-        };
+
         const showFormError = (message) => {
           btn.disabled = false;
           btn.innerHTML = "Request Free Estimate →";
@@ -1677,8 +1619,8 @@
           tcpaConsent.addEventListener("change", () => {
             if (tcpaConsent.checked) hideTcpaError();
           });
-          tcpaConsent.addEventListener("invalid", (event) => {
-            event.preventDefault();
+          tcpaConsent.addEventListener("invalid", (e) => {
+            e.preventDefault();
             showTcpaError();
           });
         }
@@ -1698,43 +1640,27 @@
             return;
           }
 
-          // Loading state
           btn.disabled = true;
           btn.innerHTML =
             '<span class="btn-spinner" aria-hidden="true"></span> Sending…';
 
-          if (getSelectedFiles().length > 0) {
-            btn.innerHTML = "Opening secure photo upload...";
-            submitWithFormspreeCaptcha();
-            return;
-          }
-
           try {
-            const res = await fetch(form.action, {
+            const res = await fetch(ZAPIER_WEBHOOK_URL, {
               method: "POST",
               body: new FormData(form),
-              headers: { Accept: "application/json" },
             });
 
             if (res.ok) {
-              // Success
               form.innerHTML =
                 '<div class="form-success" role="status">' +
                 '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1244c8" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' +
                 "<h3>We got your request!</h3>" +
-                '<p>We\'ll call you within 1 business hour.<br>Need it now? <a href="tel:+13464715322">(346) 471-5322</a></p>' +
+                '<p>We\'ll reach out within 1 business hour.<br>Need it now? <a href="tel:+13464715322">(346) 471-5322</a></p>' +
                 "</div>";
             } else {
-              const message = await readFormspreeError(res);
-              if (needsHostedCaptcha(res.status, message)) {
-                btn.innerHTML = "Opening secure spam check...";
-                submitWithFormspreeCaptcha();
-                return;
-              }
-              throw new Error(message || "Server error");
+              throw new Error("Server error");
             }
           } catch (err) {
-            // Error state
             showFormError(
               "Something went wrong. Please call us at (346) 471-5322.",
             );
