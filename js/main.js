@@ -274,3 +274,23 @@ if (form) {
     }
   });
 }
+
+// Repair videos: play only while on screen
+const repairVideos = document.querySelectorAll(".repair-video");
+if (repairVideos.length && "IntersectionObserver" in window) {
+  const videoObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.play().catch(() => {});
+        } else {
+          entry.target.pause();
+        }
+      });
+    },
+    { threshold: 0.4 }
+  );
+  repairVideos.forEach((v) => videoObserver.observe(v));
+} else {
+  repairVideos.forEach((v) => v.setAttribute("controls", ""));
+}

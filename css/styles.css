@@ -1452,6 +1452,21 @@ button {
   color: #fff;
 }
 
+/* Vertical repair videos */
+.gallery-strip--video {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.gallery-frame--video {
+  aspect-ratio: 9/16;
+}
+.gallery-frame--video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 /* =========================================
    HERO EXTRAS
    ========================================= */
@@ -1798,6 +1813,9 @@ button {
   .gallery-strip--3,
   .gallery-strip--2 {
     grid-template-columns: 1fr;
+  }
+  .gallery-strip--video {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
