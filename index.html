@@ -42,7 +42,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=repair1" />
+    <link rel="stylesheet" href="css/styles.css?v=symbols2" />
     <link rel="icon" type="image/png" href="images/favicon.svg" />
 
     <!-- LocalBusiness and AutoRepair JSON-LD -->
@@ -774,34 +774,34 @@
           </div>
           <a href="services.html">Explore all services <span aria-hidden="true">→</span></a>
         </div>
-        <div class="service-photos">
+        <div class="signs">
           <a href="collision-repair.html">
-            <img src="images/services/collision-repair.jpg" alt="" loading="lazy" decoding="async" />
+            <div class="art"><svg viewBox="0 0 96 72" aria-hidden="true"><path class="metal" d="M11 55V39l8-9 7-17Q48 8 70 13l7 17 8 9v16z"/><path d="M19 30h58M13 33l-6-3M83 33l6-3M12 55v7h12v-7m48 0v7h12v-7M34 54l4-8h20l4 8"/><path class="gold" d="M17 39l13 2m36 0 13-2M53 4l-9 16h10L43 36"/></svg><span aria-hidden="true">01</span></div>
             <h3>Collision repair</h3>
             <p>Dents, panel replacement and frame straightening</p>
           </a>
           <a href="auto-body-paint.html">
-            <img src="images/services/paint-booth.jpg" alt="" loading="lazy" decoding="async" />
+            <div class="art"><svg viewBox="0 0 96 72" aria-hidden="true"><g transform="rotate(-14 48 36)"><path class="metal" d="M17 4h29l-4 16H21zM18 28h42v13H38l-4 20H21l6-20h-9z"/><path d="M15 4h33M28 20v8m8-8v8m24 3h6v7h-6M42 41v8l5 3M18 34h-6M25 61v5"/><path class="gold" d="M73 29l12-5M74 35h15M73 41l12 5"/></g></svg><span aria-hidden="true">02</span></div>
             <h3>Auto body &amp; paint</h3>
             <p>Scratch repair, color matching and refinishing</p>
           </a>
           <a href="mechanical-repair.html">
-            <img src="images/services/mechanical-repair.jpg" alt="" loading="lazy" decoding="async" />
+            <div class="art"><svg viewBox="0 0 96 72" aria-hidden="true"><path class="metal" d="M72 8a17 17 0 0 0-23 19L19 49a9 9 0 1 0 12 13l28-25A17 17 0 0 0 81 15L70 25l-9-2-2-7z"/><circle cx="25" cy="56" r="2"/><path class="gold" d="M19 12l5-4 13 14-5 5zM34 25l6 6m15 16 6-6 17 16q5 6-1 10t-10-3z"/></svg><span aria-hidden="true">03</span></div>
             <h3>Mechanical repair</h3>
             <p>Engine diagnostics, brakes and suspension</p>
           </a>
           <a href="roadside-assistance.html">
-            <img src="images/services/roadside-tire.jpg" alt="" loading="lazy" decoding="async" />
+            <div class="art"><svg viewBox="0 0 96 72" aria-hidden="true"><path class="metal" d="M6 48h47V23h19l13 16h5v16h-7m-16 0H34m-16 0H6z"/><path d="M53 48v7M63 24v14h21M61 44h4M45 48L30 15H12m33 14L30 15M12 15v14q-8 8 0 10 5 0 5-5"/><circle cx="26" cy="55" r="8"/><circle cx="75" cy="55" r="8"/><path class="gold" d="M5 46l35-9m21-20h6M64 5v4m-12 0 3 3m21-3-3 3"/></svg><span aria-hidden="true">04</span></div>
             <h3>Roadside assistance</h3>
             <p>Towing, lockouts, jumpstarts and tire changes</p>
           </a>
           <a href="insurance-claims.html">
-            <img src="images/services/insurance-claim.jpg" alt="" loading="lazy" decoding="async" />
+            <div class="art"><svg viewBox="0 0 96 72" aria-hidden="true"><path class="metal" d="M48 5Q33 15 16 16v17q0 20 32 33 32-13 32-33V16Q63 15 48 5Z"/><path d="M48 13q-12 8-24 9v11q0 15 24 25 24-10 24-25V22q-12-1-24-9Z"/><path class="gold" d="M35 34l9 9 17-18"/></svg><span aria-hidden="true">05</span></div>
             <h3>Insurance claims</h3>
             <p>Damage estimates and help with adjusters</p>
           </a>
           <a href="notary.html">
-            <img src="images/services/notary.jpg" alt="" loading="lazy" decoding="async" />
+            <div class="art"><svg viewBox="0 0 96 72" aria-hidden="true"><path class="metal" d="M59 13Q59 3 48 3T37 13q7 18-1 21H26q-6 0-6 8v5h56v-5q0-8-6-8H60q-8-3-1-21Z"/><path d="M24 47v7h48v-7M35 34h26M41 12h14"/><path class="gold" d="M17 63h62"/></svg><span aria-hidden="true">06</span></div>
             <h3>Notary services</h3>
             <p>Vehicle titles, bills of sale and lien releases</p>
           </a>
@@ -1345,7 +1345,7 @@
       </div>
     </footer>
 
-    <script src="js/main.js?v=repair1"></script>
+    <script src="js/main.js?v=lead2"></script>
     <script>
       // Form submit — sends to Zapier webhook (multipart, supports photo uploads)
       (function () {
@@ -1430,34 +1430,13 @@
             '<span class="btn-spinner" aria-hidden="true"></span> Sending…';
 
           try {
-            const res = await fetch(form.action, {
-              method: "POST",
-              body: new FormData(form),
-            });
-
-            if (res.ok) {
-              if (res.headers.get("content-type")?.includes("application/json")) {
-                const reply = await res.json();
-                if (reply.status && reply.status !== "success") {
-                  throw new Error("Unconfirmed receipt");
-                }
-              }
-              form.innerHTML =
-                '<div class="form-success" role="status">' +
-                '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1244c8" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' +
-                "<h3>Estimate request submitted</h3>" +
-                '<p>We\'ll reach out within 1 business hour.<br>Need it now? <a href="tel:+13464715322">(346) 471-5322</a></p>' +
-                "</div>";
-              if (typeof gtag === "function") {
-                gtag("event", "generate_lead", {
-                  event_category: "form",
-                  event_label: "homepage_hero_estimate",
-                  value: 1,
-                });
-              }
-            } else {
-              throw new Error("Server error");
-            }
+            await submitShopLead(form);
+            form.innerHTML =
+              '<div class="form-success" role="status">' +
+              '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1244c8" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' +
+              "<h3>Estimate request submitted</h3>" +
+              '<p>We\'ll reach out within 1 business hour.<br>Need it now? <a href="tel:+13464715322">(346) 471-5322</a></p>' +
+              "</div>";
           } catch (err) {
             showFormError(
               "We couldn’t confirm your request. Call (346) 471-5322 or email redemptioncollisioncenter@gmail.com.",

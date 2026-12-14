@@ -155,15 +155,75 @@ document.querySelectorAll("[data-faq-accordion]").forEach((accordion) => {
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+// Keep the channel, never a full referrer, search query or visitor identifier.
+function shopChannel() {
+  const query = new URLSearchParams(location.search);
+  const source = (query.get("utm_source") || "").toLowerCase();
+  const campaign = (query.get("utm_campaign") || "").toLowerCase();
+  const referrer = document.referrer ? new URL(document.referrer).hostname : "";
+  let channel;
+  if (query.has("gclid") || (source === "google" && query.get("utm_medium") === "cpc")) {
+    channel = "google_ads";
+  } else if (source === "google" && campaign === "business_profile") {
+    channel = "google_business_profile";
+  } else if (source === "google" || /(^|[.])google[.]com$/.test(referrer)) {
+    channel = "google_unspecified";
+  } else if (source || (referrer && referrer !== location.hostname)) {
+    channel = "other_referral";
+  }
+  try {
+    if (channel) sessionStorage.setItem("shop_channel", channel);
+    return channel || sessionStorage.getItem("shop_channel") || "direct_or_unknown";
+  } catch {
+    return channel || "direct_or_unknown";
+  }
+}
+
+const visitChannel = shopChannel();
+function recordShopEvent(event, label) {
+  try {
+    window.gtag?.("event", event, {
+      event_label: label,
+      lead_source: visitChannel,
+      contact_surface: "website",
+    });
+  } catch {
+    // Analytics availability must never affect a call or a form receipt.
+  }
+}
+
+document.addEventListener("click", (event) => {
+  const phone = event.target.closest?.('a[href^="tel:"]');
+  if (!phone) return;
+  const placement = phone.closest("header") ? "header"
+    : phone.closest("footer") ? "footer"
+    : phone.closest(".hero") ? "hero"
+    : phone.closest("#services") ? "services" : "page_body";
+  recordShopEvent("website_phone_click", placement);
+}, true);
+
+async function submitShopLead(form) {
+  const body = new FormData(form);
+  const label = form.id === "contactForm" ? "contact" : "homepage_hero_estimate";
+  body.set("lead_source", visitChannel);
+  body.set("contact_surface", "website");
+  body.set("lead_page", label);
+  const res = await fetch(form.action, { method: "POST", body });
+  if (!res.ok) throw new Error("Submission rejected");
+  if (res.headers.get("content-type")?.includes("application/json")) {
+    const reply = await res.json();
+    if (reply.error || (reply.status && reply.status !== "success")) {
+      throw new Error("Unconfirmed receipt");
+    }
+  }
+  recordShopEvent("generate_lead", label);
+}
+
 // Contact form handling
 const form = document.getElementById("contactForm");
 if (form) {
   const fileSizeLimit = 25 * 1024 * 1024;
   const totalFileSizeLimit = 100 * 1024 * 1024;
-
-  const submitWithFormspreeCaptcha = () => {
-    HTMLFormElement.prototype.submit.call(form);
-  };
 
   const getSelectedFiles = () => {
     return Array.from(form.querySelectorAll('input[type="file"]')).flatMap(
@@ -184,34 +244,11 @@ if (form) {
     return "";
   };
 
-  const readFormspreeError = async (res) => {
-    try {
-      const data = await res.json();
-      if (data.error) return data.error;
-      if (Array.isArray(data.errors)) {
-        return data.errors.map((error) => error.message).join(" ");
-      }
-    } catch (err) {
-      try {
-        return await res.text();
-      } catch (textErr) {
-        return "";
-      }
-    }
-    return "";
-  };
-
-  const needsHostedCaptcha = (status, message) => {
-    return (
-      (status === 401 || status === 403) &&
-      /captcha|recaptcha|custom key/i.test(message)
-    );
-  };
-
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const status = document.getElementById("formStatus");
     const btn = form.querySelector('button[type="submit"]');
+    if (btn.disabled) return;
     const originalText = btn.textContent;
 
     // Honeypot check
@@ -234,36 +271,11 @@ if (form) {
     status.textContent = "";
     status.className = "form-status";
 
-    if (getSelectedFiles().length > 0) {
-      btn.textContent = "Opening secure photo upload...";
-      status.textContent = "Opening secure photo upload...";
-      submitWithFormspreeCaptcha();
-      return;
-    }
-
     try {
-      const res = await fetch(form.action, {
-        method: "POST",
-        body: new FormData(form),
-        headers: {
-          Accept: "application/json",
-        },
-      });
-      if (res.ok) {
-        status.textContent =
-          "Thanks! We received your message and will call you within 1 business hour.";
-        status.className = "form-status success";
-        form.reset();
-      } else {
-        const message = await readFormspreeError(res);
-        if (needsHostedCaptcha(res.status, message)) {
-          status.textContent = "Opening secure spam check...";
-          status.className = "form-status";
-          submitWithFormspreeCaptcha();
-          return;
-        }
-        throw new Error(message || "Server error");
-      }
+      await submitShopLead(form);
+      status.textContent = "Thank you. Your estimate request was submitted.";
+      status.className = "form-status success";
+      form.reset();
     } catch (err) {
       status.textContent =
         "Something went wrong. Please call us at (346) 471-5322.";

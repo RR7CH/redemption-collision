@@ -3303,7 +3303,7 @@ button {
   @keyframes repair-fade { from { filter: brightness(.55); } to { filter: brightness(1); } }
 }
 
-/* Photo directory and shop story */
+/* Service symbols and shop story */
 .shop-services, .why-section.shop-story {
   padding: clamp(42px, 5vw, 76px) 0;
   scroll-margin-top: 74px;
@@ -3331,51 +3331,31 @@ button {
 }
 .shop-heading a, .shop-quick a { color: #fff; font-weight: 600; font-size: .95rem; }
 .shop-heading a:hover, .shop-quick a:hover { text-decoration: underline; }
-.service-photos { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
-.service-photos a {
-  isolation: isolate;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: end;
-  overflow: hidden;
-  border-radius: 12px;
-  min-height: clamp(220px, 18vw, 270px);
-  padding: 22px;
-  color: white;
-  background: #162b50;
-}
-.service-photos img, .service-photos a::before {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-}
-.service-photos a::before {
-  content: "";
-  z-index: -1;
-  background: linear-gradient(180deg, transparent 15%, #03091644 37%, #030916f5 92%);
-}
-.service-photos a::after {
-  content: "↗";
-  position: absolute;
-  top: 14px; right: 14px;
-  color: #0b172d;
-  background: white;
-  border-radius: 50%;
-  width: 34px;
-  line-height: 34px;
-  text-align: center;
-  font-size: 1.2rem;
-}
-.service-photos h3 { font: 600 clamp(1.22rem, 1.8vw, 1.6rem)/1.2 var(--font-heading); text-transform: uppercase; }
-.service-photos p { margin-top: 7px; font-size: .9rem; line-height: 1.4; }
-.service-photos a:is(:hover, :focus-visible)::after { background: #ffc057; }
-@media (prefers-reduced-motion: no-preference) {
-  .service-photos img { transition: transform .4s ease; }
-  .service-photos a:is(:hover, :focus-visible) img { transform: scale(1.05); }
+
+.shop-services{background:#081325}
+.shop-services{padding:42px 0}
+.signs{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.signs a{position:relative;isolation:isolate;overflow:hidden;border:1px solid #314e78;border-radius:14px;background:radial-gradient(ellipse at 15% -30%,#2157a5,transparent 75%),#112342;color:white;padding:19px 23px 21px}
+.signs a:first-child,.signs a:is(:hover,:focus-visible){background:linear-gradient(120deg,#195fee,#103aaa);border-color:#4981fc}
+.signs a::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(119deg,transparent 0 9px,#8db9ff26 9px 10px);mask-image:linear-gradient(205deg,black,transparent 55%)}
+.signs a::after{content:"↗";position:absolute;right:19px;top:19px;font:500 22px/32px Arial;text-align:center;width:32px;border-radius:50%;background:#ffffff12;border:1px solid #ffffff55}
+.signs .art{height:76px;display:flex;align-items:center;gap:18px;margin-bottom:13px}
+.signs .art span{position:absolute;right:68px;top:-20px;font:700 italic 112px/1.1 Arial;color:transparent;-webkit-text-stroke:1.5px #a8cbff30;letter-spacing:-7px;z-index:-1}
+.signs .art svg{width:94px;fill:none;stroke:white;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 4px 6px #0003)}
+.signs .metal{fill:#65afff35}
+.signs .gold{stroke:#ffbf3c;stroke-width:4}
+.signs h3{font:600 1.52rem/1.2 var(--font-heading);text-transform:uppercase}
+.signs p{font:400 .94rem/1.45 var(--font-body);color:#e1eafe;margin-top:6px;max-width:32ch}
+.shop-quick{border-top:1px solid #32415a;padding-top:18px}
+@media(max-width:950px){.signs{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+.shop-services{padding:26px 0}.shop-heading{gap:10px;margin-bottom:18px}
+.signs{grid-template-columns:1fr;gap:9px}
+.signs a{padding:15px 36px 15px 83px}
+.signs .art{position:absolute;left:12px;top:0;height:100%;margin:0}
+.signs .art svg{width:59px}.signs .art span{display:none}
+.signs a::after{right:9px;top:calc(50% - 13px);font-size:17px;line-height:24px;width:24px}
+.signs h3{font-size:1.15rem}.signs p{font-size:.81rem;margin-top:4px}
 }
 .shop-quick { margin-top: 22px; }
 .shop-quick a:first-child { color: #ffc057; }
@@ -3410,12 +3390,9 @@ button {
 }
 .shop-story strong { display: block; font-size: 1.08rem; }
 @media (max-width: 920px) {
-  .service-photos { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .shop-story .container { grid-template-columns: 1fr; }
   .shop-story img { aspect-ratio: 16/9; object-position: 50% 40%; }
 }
 @media (max-width: 600px) {
-  .service-photos { grid-template-columns: 1fr; gap: 12px; }
-  .service-photos a { min-height: 176px; padding: 16px; }
   .shop-story img { aspect-ratio: 5/4; }
 }
