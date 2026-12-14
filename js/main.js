@@ -275,22 +275,27 @@ if (form) {
   });
 }
 
-// Repair videos: play only while on screen
-const repairVideos = document.querySelectorAll(".repair-video");
-if (repairVideos.length && "IntersectionObserver" in window) {
-  const videoObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.play().catch(() => {});
-        } else {
-          entry.target.pause();
-        }
-      });
-    },
-    { threshold: 0.4 }
-  );
-  repairVideos.forEach((v) => videoObserver.observe(v));
-} else {
-  repairVideos.forEach((v) => v.setAttribute("controls", ""));
+// Only load the decorative intro on larger displays. Stop after one pass.
+const intro = document.querySelector('#page-video-bg video[preload="none"]');
+const introMedia = intro?.querySelector("source")?.media;
+if (introMedia && !navigator.connection?.saveData && window.matchMedia(introMedia).matches) {
+  intro.play().catch(() => {});
 }
+
+// Keep playback intentional, including when a visitor returns to the gallery.
+const repairVideos = document.querySelectorAll(".repair-video");
+const pauseOffscreen = "IntersectionObserver" in window
+  ? new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) entry.target.pause();
+      }
+    })
+  : null;
+repairVideos.forEach(video => {
+  pauseOffscreen?.observe(video);
+  video.addEventListener("play", () => {
+    repairVideos.forEach(other => { if (other !== video) other.pause(); });
+  });
+  video.addEventListener("playing", () => video.classList.add("playing"));
+  video.addEventListener("pause", () => video.classList.remove("playing"));
+});

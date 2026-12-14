@@ -42,7 +42,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/styles.css?v=repair1" />
     <link rel="icon" type="image/png" href="images/favicon.svg" />
 
     <!-- LocalBusiness and AutoRepair JSON-LD -->
@@ -187,8 +187,8 @@
   <body>
     <!-- Fixed full-page video background -->
     <div id="page-video-bg" aria-hidden="true">
-      <video autoplay loop muted playsinline preload="auto">
-        <source src="images/hero-logo-animation.mp4" type="video/mp4" />
+      <video muted playsinline preload="none">
+        <source media="(min-width: 1024px) and (prefers-reduced-motion: no-preference)" src="images/hero-logo-animation.mp4" type="video/mp4" />
       </video>
       <div id="page-video-overlay"></div>
     </div>
@@ -260,35 +260,24 @@
         <!-- Left: copy -->
         <div class="hero-copy">
           <div class="hero-eyebrow">Humble, TX · Serving Greater Houston</div>
-          <h1>
-            Collision Repair. Mechanical.<br /><span class="hero-accent"
-              >One Call Does It<span class="mobile-break"><br /></span>
-              All.</span
-            >
-          </h1>
-          <div
-            class="hero-action-banner"
-            aria-label="Repair financing and estimate options"
-          >
-            <div class="hero-action-copy">
-              <span>Need your car fixed today?</span>
-              <strong>Financing up to $5,000 available</strong>
-            </div>
-            <div class="hero-action-links">
-              <a
-                href="tel:+13464715322"
-                class="hero-action-link hero-action-call"
-              >
-                Call Now: (346) 471-5322
-              </a>
-            </div>
+          <h1>Collision repair<br /><span class="hero-accent">&amp; mechanical care</span></h1>
+          <p class="shop-intro">From a dented bumper to engine trouble, our family-owned shop handles both bodywork and mechanical repairs in Humble.</p>
+          <div class="shop-actions">
+            <a class="hero-action-link hero-action-call" href="#estimate">Get a free estimate</a>
+            <a class="hero-action-link shop-phone" href="tel:+13464715322">Call (346) 471-5322</a>
           </div>
+          <a class="shop-financing" href="financing.html">Financing available up to $5,000 →</a>
+          <a class="repair-preview" href="#repair-videos">
+            <span><img src="images/gallery/civic-before.jpg" width="1080" height="1131" alt="Honda Civic with front-end damage" /><b>Before</b></span>
+            <span><img src="images/gallery/civic-after.jpg" width="1080" height="1131" alt="Civic after front-end repairs" /><b>After</b></span>
+            <strong><span aria-hidden="true">▶</span> Watch our repair videos</strong>
+          </a>
         </div>
 
         <!-- Right: lead form -->
-        <div class="hero-form-card">
+        <div class="hero-form-card" id="estimate" tabindex="-1">
           <h2 class="form-card-title">Get a Free Estimate</h2>
-          <p class="form-card-sub">Quick response · No pressure</p>
+          <p class="form-card-sub">Tell us what happened. Add photos if you have them.</p>
           <form
             action="https://hooks.zapier.com/hooks/catch/28121194/4uyjb3h/"
             method="POST"
@@ -304,7 +293,7 @@
               <label for="name">Your Name</label>
               <input
                 type="text"
-                id="name"
+                id="name" autocomplete="name"
                 name="name"
                 placeholder="John Smith"
                 required
@@ -314,7 +303,7 @@
               <label for="phone">Phone Number</label>
               <input
                 type="tel"
-                id="phone"
+                id="phone" autocomplete="tel"
                 name="phone"
                 placeholder="(346) 555-0000"
                 required
@@ -324,7 +313,7 @@
               <label for="email">Email Address</label>
               <input
                 type="email"
-                id="email"
+                id="email" autocomplete="email"
                 name="email"
                 placeholder="you@example.com"
                 required
@@ -744,13 +733,13 @@
     <section class="video-section" id="repair-videos" aria-labelledby="repair-videos-title">
       <div class="container">
         <div class="section-header">
-          <h2 id="repair-videos-title">Watch the Repair</h2>
+          <h2 id="repair-videos-title">Before and after</h2>
           <p>Real before &amp; after videos filmed in our Humble, TX shop.</p>
         </div>
         <div class="gallery-strip gallery-strip--2 gallery-strip--video">
             <div class="gallery-frame gallery-frame--video">
               <video
-                class="repair-video"
+                class="repair-video" controls
                 src="videos/rc-front-end-repair.mp4"
                 poster="videos/rc-front-end-repair-poster.jpg"
                 muted
@@ -762,7 +751,7 @@
             </div>
             <div class="gallery-frame gallery-frame--video">
               <video
-                class="repair-video"
+                class="repair-video" controls
                 src="videos/rc-collision-repair.mp4"
                 poster="videos/rc-collision-repair-poster.jpg"
                 muted
@@ -776,373 +765,70 @@
       </div>
     </section>
 
-    <!-- Services Overview -->
-    <section class="services-section" id="services">
+    <section class="shop-services" id="services" aria-labelledby="shop-services-heading">
       <div class="container">
-        <div class="section-header">
-          <h2>Everything We Handle</h2>
-          <p>
-            From collision repair to roadside emergencies — we handle every job
-            fast, professionally, and at prices you can count on.
-          </p>
+        <div class="shop-heading">
+          <div>
+            <p class="shop-kicker">Our services</p>
+            <h2 id="shop-services-heading">Everything we handle</h2>
+          </div>
+          <a href="services.html">Explore all services <span aria-hidden="true">→</span></a>
         </div>
-        <div class="services-grid">
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg
-                width="40"
-                height="40"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-              >
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-            </div>
-            <h3>Collision Repair</h3>
-            <p>
-              From minor dents to major damage — we fix it right, every time.
-              Insurance claims welcome.
-            </p>
-            <a href="tel:+13464715322" class="link-arrow"
-              >Call for Free Estimate →</a
-            >
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg
-                width="40"
-                height="40"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-              >
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-                <path d="M2 12h20" />
-              </svg>
-            </div>
-            <h3>Auto Body &amp; Paint</h3>
-            <p>
-              High quality paint, flawless finishes, every time. Factory color
-              match guaranteed.
-            </p>
-            <a href="tel:+13464715322" class="link-arrow"
-              >Call for Free Estimate →</a
-            >
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg
-                width="40"
-                height="40"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-              >
-                <rect x="2" y="7" width="20" height="14" rx="2" />
-                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
-                <line x1="12" y1="12" x2="12" y2="16" />
-                <line x1="10" y1="14" x2="14" y2="14" />
-              </svg>
-            </div>
-            <h3>Frame Straightening</h3>
-            <p>
-              We restore your vehicle's frame and structural integrity back to
-              factory specs.
-            </p>
-            <a href="tel:+13464715322" class="link-arrow"
-              >Call for Free Estimate →</a
-            >
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg
-                width="40"
-                height="40"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-              >
-                <path
-                  d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
-                />
-              </svg>
-            </div>
-            <h3>Mechanical Repairs</h3>
-            <p>
-              Brakes, suspension, engine diagnostics &amp; general mechanical
-              work. We keep you moving.
-            </p>
-            <a href="tel:+13464715322" class="link-arrow"
-              >Call for Free Estimate →</a
-            >
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg
-                width="40"
-                height="40"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-              >
-                <rect x="1" y="4" width="22" height="16" rx="2" />
-                <path d="M1 10h22" />
-              </svg>
-            </div>
-            <h3>Insurance Claims</h3>
-            <p>
-              We work with Progressive and all major insurers. Let us handle the
-              paperwork for you.
-            </p>
-            <a href="tel:+13464715322" class="link-arrow"
-              >Call for Free Estimate →</a
-            >
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg
-                width="40"
-                height="40"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-              >
-                <line x1="12" y1="1" x2="12" y2="23" />
-                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-              </svg>
-            </div>
-            <h3>Financing Options</h3>
-            <p>
-              Get approved up to $5,000. Fast approvals, easy application.
-              Good/bad/no credit welcome.
-            </p>
-            <a href="tel:+13464715322" class="link-arrow">Call to Apply →</a>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg
-                width="40"
-                height="40"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-              >
-                <circle cx="12" cy="12" r="10" />
-                <line x1="12" y1="8" x2="12" y2="12" />
-                <line x1="12" y1="16" x2="12.01" y2="16" />
-              </svg>
-            </div>
-            <h3>Roadside Assistance</h3>
-            <p>
-              Locked out, broke down, or need a tow? We're on the way. 24/7
-              emergency help available.
-            </p>
-            <a href="tel:+13464715322" class="link-arrow">Call Now →</a>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg
-                width="40"
-                height="40"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-              >
-                <path
-                  d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"
-                />
-              </svg>
-            </div>
-            <h3>Lockout Services</h3>
-            <p>
-              Locked your keys in the car? We'll get you back in fast — no
-              damage, no stress.
-            </p>
-            <a href="tel:+13464715322" class="link-arrow">Call Now →</a>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg
-                width="40"
-                height="40"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-              >
-                <rect x="2" y="7" width="20" height="11" rx="1" />
-                <path d="M22 11V9a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2" />
-                <line x1="6" y1="11" x2="6" y2="18" />
-                <line x1="10" y1="11" x2="10" y2="18" />
-              </svg>
-            </div>
-            <h3>Battery Jumpstarts</h3>
-            <p>
-              Dead battery? We'll bring the power to you. Fast response, serving
-              Greater Houston.
-            </p>
-            <a href="tel:+13464715322" class="link-arrow">Call Now →</a>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg
-                width="40"
-                height="40"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-              >
-                <circle cx="18" cy="18" r="3" />
-                <circle cx="6" cy="18" r="3" />
-                <path d="M18 15V6H6l-4 6h16v3" />
-                <line x1="10" y1="6" x2="10" y2="15" />
-              </svg>
-            </div>
-            <h3>Tire Changes</h3>
-            <p>
-              Flat tire? We'll change it quick and get you back on the road.
-              Fast, no damage service.
-            </p>
-            <a href="tel:+13464715322" class="link-arrow">Call Now →</a>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg
-                width="40"
-                height="40"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-              >
-                <path d="M1 3h15v13H1z" />
-                <path d="M16 8h4l3 3v5h-7V8z" />
-                <circle cx="5.5" cy="18.5" r="2.5" />
-                <circle cx="18.5" cy="18.5" r="2.5" />
-              </svg>
-            </div>
-            <h3>Towing</h3>
-            <p>
-              Professional towing available. Fast response, quality service
-              throughout Greater Houston.
-            </p>
-            <a href="tel:+13464715322" class="link-arrow">Call Now →</a>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon" aria-hidden="true">
-              <svg
-                width="40"
-                height="40"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-              >
-                <path d="M6 2h9l3 3v17H6z" />
-                <path d="M14 2v5h5" />
-                <path d="M9 13h6" />
-                <path d="M9 17h4" />
-                <circle cx="16" cy="15" r="3" />
-                <path d="M14.7 17.7 13.8 21l2.2-1.1 2.2 1.1-.9-3.3" />
-              </svg>
-            </div>
-            <h3>Notary Services</h3>
-            <p>
-              Vehicle titles, bills of sale, lien releases, and document
-              notarization handled fast and professionally.
-            </p>
-            <a href="notary.html" class="link-arrow">View Notary Services →</a>
-          </article>
+        <div class="service-photos">
+          <a href="collision-repair.html">
+            <img src="images/services/collision-repair.jpg" alt="" loading="lazy" decoding="async" />
+            <h3>Collision repair</h3>
+            <p>Dents, panel replacement and frame straightening</p>
+          </a>
+          <a href="auto-body-paint.html">
+            <img src="images/services/paint-booth.jpg" alt="" loading="lazy" decoding="async" />
+            <h3>Auto body &amp; paint</h3>
+            <p>Scratch repair, color matching and refinishing</p>
+          </a>
+          <a href="mechanical-repair.html">
+            <img src="images/services/mechanical-repair.jpg" alt="" loading="lazy" decoding="async" />
+            <h3>Mechanical repair</h3>
+            <p>Engine diagnostics, brakes and suspension</p>
+          </a>
+          <a href="roadside-assistance.html">
+            <img src="images/services/roadside-tire.jpg" alt="" loading="lazy" decoding="async" />
+            <h3>Roadside assistance</h3>
+            <p>Towing, lockouts, jumpstarts and tire changes</p>
+          </a>
+          <a href="insurance-claims.html">
+            <img src="images/services/insurance-claim.jpg" alt="" loading="lazy" decoding="async" />
+            <h3>Insurance claims</h3>
+            <p>Damage estimates and help with adjusters</p>
+          </a>
+          <a href="notary.html">
+            <img src="images/services/notary.jpg" alt="" loading="lazy" decoding="async" />
+            <h3>Notary services</h3>
+            <p>Vehicle titles, bills of sale and lien releases</p>
+          </a>
+        </div>
+        <div class="shop-quick">
+          <a href="tel:+13464715322">Stranded? Call (346) 471-5322 ↗</a>
+          <a href="financing.html">Explore repair financing →</a>
         </div>
       </div>
     </section>
 
-    <!-- Why Us -->
-    <section class="why-section">
-      <div class="container why-grid">
-        <div class="why-visual">
-          <img
-            src="images/thomas-workshop.jpg"
-            alt="Thomas suiting up in the paint booth — Redemption Collision Center Humble TX"
-            loading="lazy"
-            width="1080"
-            height="1440"
-          />
-        </div>
-        <div class="why-content">
-          <h2>Why Humble Drivers Choose Redemption</h2>
-          <p class="why-lead">
-            Here's what separates us from other shops in Humble: practical help,
-            clear communication, and one team that can handle the full repair
-            path.
-          </p>
-          <ul class="why-list">
-            <li>
-              <strong>Top 3 Google Reviews in Humble</strong>
-              Real customers trust the work, the service, and the way we keep
-              them informed.
-            </li>
-            <li>
-              <strong>13+ Years Experience</strong>
-              Founded in New Orleans, now bringing that collision and auto body
-              experience to Humble and Greater Houston.
-            </li>
-            <li>
-              <strong>Free Estimates, Always</strong>
-              No obligation. Call or text and we'll walk you through the damage
-              and give you a clear price upfront — no surprises.
-            </li>
-            <li>
-              <strong>Family Owned &amp; Operated</strong>
-              Thomas and the team treat every car like their own. Personal
-              attention on every single job, every time.
-            </li>
-            <li>
-              <strong>Insurance-Friendly</strong>
-              We work with Progressive and the majority of insurance companies.
-              Let us handle the paperwork — we make the process easy.
-            </li>
-            <li>
-              <strong>Financing Available</strong>
-              Get approved up to $5,000. All credit types welcome, subject to
-              lender approval.
-            </li>
-            <li>
-              <strong>True One Stop Shop</strong>
-              Collision, body, mechanical, roadside, towing, notary, and
-              financing — everything under one roof.
-            </li>
-            <li>
-              <strong>Fast Turnaround</strong>
-              We get 'em in and get 'em out right. Quality repairs without the
-              long wait. We respect your time.
-            </li>
-          </ul>
-          <a href="tel:+13464715322" class="btn btn-primary">
-            Call for Your Free Estimate
-          </a>
+    <section class="why-section shop-story" aria-labelledby="shop-story-heading">
+      <div class="container">
+        <figure>
+          <img src="images/thomas-workshop.jpg" alt="Thomas in protective gear in the paint booth" loading="lazy" />
+          <figcaption>Thomas in the paint booth · Humble, TX</figcaption>
+        </figure>
+        <div>
+          <p class="shop-kicker">Family owned · Humble, Texas</p>
+          <h2 id="shop-story-heading">Why Humble drivers choose Redemption</h2>
+          <p>Thomas and his team bring more than 13 years of repair experience from New Orleans to Humble. Here’s what happens when you bring us your car.</p>
+          <ol>
+            <li><strong>Start with a free estimate</strong>Send photos or stop by. We’ll walk you through the damage and the cost.</li>
+            <li><strong>Get help with the claim</strong>We work with your insurance adjuster on the repair paperwork.</li>
+            <li><strong>Keep the work in one shop</strong>Our team handles bodywork, paint and mechanical repairs under one roof.</li>
+          </ol>
+          <a href="#estimate" class="btn btn-primary">Get a free estimate →</a>
         </div>
       </div>
     </section>
@@ -1659,12 +1345,10 @@
       </div>
     </footer>
 
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=repair1"></script>
     <script>
       // Form submit — sends to Zapier webhook (multipart, supports photo uploads)
       (function () {
-        const ZAPIER_WEBHOOK_URL =
-          "https://hooks.zapier.com/hooks/catch/28121194/4uyjb3h/";
         const form = document.querySelector(".estimate-form");
         if (!form) return;
         const btn = form.querySelector(".form-submit-btn");
@@ -1727,6 +1411,7 @@
         form.addEventListener("submit", async function (e) {
           e.preventDefault();
 
+          if (btn.disabled) return;
           if (tcpaConsent && !tcpaConsent.checked) {
             showTcpaError();
             return;
@@ -1739,49 +1424,46 @@
             return;
           }
 
+          form.querySelector(".form-error")?.remove();
           btn.disabled = true;
           btn.innerHTML =
             '<span class="btn-spinner" aria-hidden="true"></span> Sending…';
 
           try {
-            const res = await fetch(ZAPIER_WEBHOOK_URL, {
+            const res = await fetch(form.action, {
               method: "POST",
               body: new FormData(form),
             });
 
             if (res.ok) {
+              if (res.headers.get("content-type")?.includes("application/json")) {
+                const reply = await res.json();
+                if (reply.status && reply.status !== "success") {
+                  throw new Error("Unconfirmed receipt");
+                }
+              }
               form.innerHTML =
                 '<div class="form-success" role="status">' +
                 '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1244c8" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' +
-                "<h3>We got your request!</h3>" +
+                "<h3>Estimate request submitted</h3>" +
                 '<p>We\'ll reach out within 1 business hour.<br>Need it now? <a href="tel:+13464715322">(346) 471-5322</a></p>' +
                 "</div>";
+              if (typeof gtag === "function") {
+                gtag("event", "generate_lead", {
+                  event_category: "form",
+                  event_label: "homepage_hero_estimate",
+                  value: 1,
+                });
+              }
             } else {
               throw new Error("Server error");
             }
           } catch (err) {
             showFormError(
-              "Something went wrong. Please call us at (346) 471-5322.",
+              "We couldn’t confirm your request. Call (346) 471-5322 or email redemptioncollisioncenter@gmail.com.",
             );
           }
         });
-      })();
-    </script>
-
-    <script>
-      (function () {
-        var f = document.querySelector(".estimate-form");
-        if (f) {
-          f.addEventListener("submit", function () {
-            if (typeof gtag === "function") {
-              gtag("event", "generate_lead", {
-                event_category: "form",
-                event_label: "homepage_hero_estimate",
-                value: 1,
-              });
-            }
-          });
-        }
       })();
     </script>
 
