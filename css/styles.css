@@ -1424,8 +1424,14 @@ button {
   background: var(--color-darker);
 }
 .gallery-strip--video {
-  max-width: 720px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0 auto;
+}
+@media (max-width: 800px) {
+  .gallery-strip--video {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 600px;
+  }
 }
 .gallery-frame--video {
   aspect-ratio: 9/16;
@@ -1783,9 +1789,6 @@ button {
   .gallery-strip--3,
   .gallery-strip--2 {
     grid-template-columns: 1fr;
-  }
-  .gallery-strip--video {
-    grid-template-columns: 1fr 1fr;
   }
 }
 
