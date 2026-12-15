@@ -1,0 +1,142 @@
+.repair-journal {
+  background: #0b0e16;
+  color: white;
+  padding: 8rem 0 5rem;
+}
+
+.repair-journal article {
+  scroll-margin-top: 7rem;
+}
+
+.journal-mast {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .6rem;
+  border-bottom: 1px solid #414758;
+  padding-bottom: 1.25rem;
+}
+
+.journal-mast h1,
+.journal-guides h2 {
+  font: 600 clamp(1.5rem, 3vw, 2rem)/1.2 var(--font-heading);
+  text-transform: uppercase;
+}
+
+.journal-mast time,
+.repair-journal figcaption {
+  color: #b8c3d7;
+  font-size: .9rem;
+}
+
+.journal-feature {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: 2.5rem 3.5rem;
+}
+
+.journal-feature img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.repair-journal figcaption {
+  margin-top: .5rem;
+}
+
+.repair-journal .journal-label {
+  color: var(--color-gold);
+  font: 600 .9rem var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin-bottom: .6rem;
+}
+
+.journal-story h2 {
+  font: 600 clamp(2rem, 3.6vw, 3.25rem)/1.12 var(--font-heading);
+  margin-bottom: 1.25rem;
+  text-wrap: balance;
+}
+
+.repair-journal article :is(p, li) {
+  line-height: 1.65;
+  color: #ced5e4;
+  margin-bottom: 1rem;
+}
+
+.repair-journal strong {
+  color: white;
+}
+
+.journal-story ol {
+  padding-left: 1.75rem;
+}
+
+.journal-story li {
+  padding-left: .4rem;
+}
+
+.journal-story li::marker {
+  color: var(--color-gold);
+  font-weight: 700;
+}
+
+.journal-story .btn {
+  margin-top: .5rem;
+  white-space: normal;
+  max-width: 100%;
+}
+
+.journal-guides > div {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-top: 1.25rem;
+}
+
+.journal-guides article {
+  border-top: 3px solid var(--color-blue-light);
+  background: #151b29;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.journal-guides h3 {
+  font: 500 1.65rem/1.25 var(--font-heading);
+  margin-bottom: .85rem;
+}
+
+.journal-guides a {
+  color: var(--color-gold);
+  text-underline-offset: .25rem;
+  text-decoration: underline;
+}
+
+.repair-journal a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+@media (max-width: 800px) {
+  .repair-journal {
+    padding: 7rem 0 3rem;
+  }
+
+  .journal-feature,
+  .journal-guides > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .journal-feature {
+    padding-block: 1.5rem 2.5rem;
+  }
+
+  .journal-feature img {
+    max-height: 38vh;
+    object-fit: cover;
+  }
+}

@@ -3365,3 +3365,50 @@ button {
 @media (max-width: 600px) {
   .shop-story img { aspect-ratio: 5/4; }
 }
+
+/* Commercial services and shop resources */
+.shop-resources, .review-controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:1.2rem; padding:1rem; color:white }
+.shop-resources a { color:inherit; text-decoration:underline; text-underline-offset:.25em }
+@media(min-width:769px) and (max-width:1040px) {
+  .main-nav { gap:12px }
+  .main-nav a { font-size:12px; letter-spacing:0 }
+  .header-inner .logo span { display:none }
+  .header-inner .nav-phone { padding:8px }
+}
+.signs .fleet-card { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:5%; padding:0 6% 0 0 }
+.fleet-card strong { display:block; margin-top:1em; color:#ffd36d }
+.truck-pair { display:grid; grid-template-columns:1fr 1fr; gap:3px }
+.truck-pair figure { margin:0; position:relative }
+.truck-pair img { display:block; width:100%; aspect-ratio:1.1; object-fit:cover; object-position:center 42% }
+.truck-pair figcaption { position:absolute; left:8px; bottom:8px; color:white; background:#051326eb; padding:4px 9px; font:600 12px var(--font-heading); text-transform:uppercase; letter-spacing:1px }
+.claim-brands { padding:clamp(24px,5vw,56px) 20px; text-align:center; background:#f1f5fa; color:#102443 }
+.claim-brands h2, .claim-brands p { color:inherit }
+.claim-brands ul { display:flex; flex-wrap:wrap; gap:12px 30px; justify-content:center; padding:0; margin:22px auto; list-style:none }
+.claim-brands li { color:#143d80; font:700 1.25rem var(--font-heading) }
+.claim-brands a { color:#1244c8; font-weight:700 }
+.reviews-banner::before,.reviews-banner::after { display:none }
+.reviews-track-wrapper { max-width:680px; margin:auto; padding:0 16px 26px }
+.reviews-track { animation:none; width:100%; display:grid }
+.reviews-track .review-card { min-width:0; max-width:none; width:100% }
+.review-controls button { width:44px; height:44px; color:white; background:#143d80; border:1px solid #628bcd; border-radius:50%; font-size:22px; cursor:pointer }
+.review-controls button:hover { background:#1244c8 }
+@media(max-width:700px){
+  .signs .fleet-card { grid-template-columns:1fr; gap:16px; padding:0 0 20px }
+  .fleet-card > div:last-child { padding:0 24px 0 16px }
+  .signs .fleet-card::after { top:10px; background:#06152bde }
+}
+
+.header-inner .logo-wrap > span { font-size:clamp(14px,1.45vw,19px); letter-spacing:.4px }
+@media(min-width:769px){
+  .header-inner .main-nav { gap:clamp(10px,1.45vw,22px); white-space:nowrap; flex-shrink:0 }
+}
+@media(max-width:768px){
+  .main-nav { max-height:calc(100dvh - 72px); overflow-y:auto }
+  .main-nav:not(.open) { visibility:hidden }
+}
+.delivery-note,.estimate-handoff { font:400 .92rem/1.5 var(--font-body); margin:14px 0 }
+.estimate-handoff { background:#eff5ff; color:#102443; padding:16px; border-radius:10px; overflow-wrap:anywhere }
+.estimate-handoff p,.estimate-handoff small { color:#102443 }
+.estimate-handoff textarea { width:100%; background:white; color:#102443; padding:8px; margin:8px 0 }
+.estimate-handoff a,.estimate-handoff button:not([hidden]) { display:inline-block; padding:12px; background:#1244c8; color:white; border:none; border-radius:6px; margin:6px 0; cursor:pointer }
+.estimate-handoff small { display:block }

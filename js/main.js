@@ -202,21 +202,52 @@ document.addEventListener("click", (event) => {
   recordShopEvent("website_phone_click", placement);
 }, true);
 
-async function submitShopLead(form) {
-  const body = new FormData(form);
-  const label = form.id === "contactForm" ? "contact" : "homepage_hero_estimate";
-  body.set("lead_source", visitChannel);
-  body.set("contact_surface", "website");
-  body.set("lead_page", label);
-  const res = await fetch(form.action, { method: "POST", body });
-  if (!res.ok) throw new Error("Submission rejected");
-  if (res.headers.get("content-type")?.includes("application/json")) {
-    const reply = await res.json();
-    if (reply.error || (reply.status && reply.status !== "success")) {
-      throw new Error("Unconfirmed receipt");
+// Keep estimate details on the customer's device until they choose an email or text app.
+async function prepareEstimate(form) {
+  const data = new FormData(form);
+  const files = [];
+  const lines = [];
+  for (const [key, value] of data) {
+    if (value instanceof File) {
+      if (value.size) files.push(value);
+    } else if (value.trim() && !key.startsWith("_") && key !== "website") {
+      lines.push(key.replaceAll("_", " ") + ": " + value.trim());
     }
   }
-  recordShopEvent("generate_lead", label);
+  const subject = data.has("inquiry_type") ? "Fleet inquiry" : "Repair estimate";
+  const text = [subject, ...lines].join("\n");
+  const panel = form.querySelector(".estimate-handoff");
+  panel.hidden = false;
+  panel.querySelector("textarea").value = text;
+  const message = panel.querySelector("[role=status]");
+  message.textContent = "Review your details, then choose how to send them.";
+  const share = panel.querySelector(".share-photos");
+  const packet = {title: subject, text, files};
+  share.hidden = !files.length || !navigator.canShare?.(packet);
+  share.onclick = async () => {
+    try { await navigator.share(packet); }
+    catch (e) {
+      if (e.name !== "AbortError") message.textContent = "Please attach the photos directly in your mail or text app.";
+    }
+  };
+  panel.querySelectorAll("a").forEach(link => {
+    link.onclick = async event => {
+      event.preventDefault();
+      try {
+        await navigator.clipboard.writeText(text);
+        message.textContent = "Copied. Paste the details into your message and attach any photos before sending.";
+      } catch {
+        panel.querySelector("textarea").select();
+        message.textContent = "Copy the selected details manually before opening your app.";
+        link.onclick = null;
+        return;
+      }
+      window.location.href = link.href;
+    };
+  });
+  panel.scrollIntoView({block: "center"});
+  panel.querySelector("textarea").focus({preventScroll:true});
+  form.addEventListener("input", () => { panel.hidden = true; }, {once:true});
 }
 
 // Contact form handling
@@ -249,7 +280,6 @@ if (form) {
     const status = document.getElementById("formStatus");
     const btn = form.querySelector('button[type="submit"]');
     if (btn.disabled) return;
-    const originalText = btn.textContent;
 
     // Honeypot check
     const honeypot = document.getElementById("website");
@@ -266,24 +296,9 @@ if (form) {
       return;
     }
 
-    btn.textContent = "Sending...";
-    btn.disabled = true;
     status.textContent = "";
     status.className = "form-status";
-
-    try {
-      await submitShopLead(form);
-      status.textContent = "Thank you. Your estimate request was submitted.";
-      status.className = "form-status success";
-      form.reset();
-    } catch (err) {
-      status.textContent =
-        "Something went wrong. Please call us at (346) 471-5322.";
-      status.className = "form-status error";
-    } finally {
-      btn.textContent = originalText;
-      btn.disabled = false;
-    }
+    await prepareEstimate(form);
   });
 }
 
@@ -311,3 +326,18 @@ repairVideos.forEach(video => {
   video.addEventListener("playing", () => video.classList.add("playing"));
   video.addEventListener("pause", () => video.classList.remove("playing"));
 });
+
+const reviewControls = document.querySelector(".review-controls");
+if (reviewControls) {
+  const cards = document.querySelectorAll(".reviews-track .review-card");
+  let current = 0;
+  function showReview(index) {
+    current = (index + cards.length) % cards.length;
+    cards.forEach((card, position) => { card.hidden = current !== position; });
+    reviewControls.querySelector("span").textContent = (current + 1) + " / " + cards.length;
+  }
+  reviewControls.querySelectorAll("button").forEach((button, index) => {
+    button.addEventListener("click", () => showReview(current + (index ? 1 : -1)));
+  });
+  showReview(0);
+}

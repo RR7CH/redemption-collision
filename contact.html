@@ -22,7 +22,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/styles.css?v=fleet1" />
     <link rel="icon" type="image/png" href="images/favicon.svg" />
 
     <!-- LocalBusiness and AutoRepair JSON-LD -->
@@ -121,6 +121,7 @@
               >Services <span class="caret">&#9660;</span></a
             >
             <div class="nav-dropdown-menu">
+              <a href="/fleet-accounts">Fleet &amp; Commercial</a>
               <a href="collision-repair.html">Collision Repair</a>
               <a href="auto-body-paint.html">Auto Body &amp; Paint</a>
               <a href="mechanical-repair.html">Mechanical Repair</a>
@@ -130,6 +131,7 @@
               <a href="notary.html">Notary Services</a>
             </div>
           </div>
+          <a href="/fleet-accounts">Fleet &amp; Commercial</a>
           <a href="about.html">About</a>
           <a href="contact.html" class="active">Contact</a>
           <a href="tel:+13464715322" class="nav-phone">
@@ -233,7 +235,7 @@
 
           <form
             id="contactForm"
-            action="https://hooks.zapier.com/hooks/catch/28121194/4uyjb3h/"
+            action="mailto:redemptioncollisioncenter@gmail.com"
             method="POST"
             enctype="multipart/form-data"
           >
@@ -348,9 +350,18 @@
               </p>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-lg">
-              Send Request
-            </button>
+            <p class="delivery-note">Send directly to the shop using your email or text app. You’ll review the message first.</p>
+            <button type="submit" class="btn btn-primary btn-lg form-submit-btn">Review &amp; send →</button>
+            <div class="estimate-handoff" hidden>
+              <p role="status"></p>
+              <textarea readonly aria-label="Your estimate details" rows="6"></textarea>
+              <p>Paste your details and attach your photos in the app. Press Send there to reach the shop.</p>
+              <a href="mailto:redemptioncollisioncenter@gmail.com?subject=Redemption%20Collision%20inquiry">Copy &amp; open email</a>
+              <a href="sms:+13464715322">Copy &amp; open text</a>
+              <button type="button" class="share-photos" hidden>Share details with photos</button>
+              <small>redemptioncollisioncenter@gmail.com · (346) 471-5322</small>
+            </div>
+            <noscript>Call or text (346) 471-5322 or email redemptioncollisioncenter@gmail.com.</noscript>
           </form>
         </div>
       </div>
@@ -496,8 +507,9 @@
           Free Estimates
         </p>
       </div>
+      <nav class="shop-resources" aria-label="Shop resources"><a href="/fleet-accounts">Fleet &amp; Commercial</a><a href="/blog">Repair tips</a></nav>
     </footer>
 
-    <script src="js/main.js?v=lead2"></script>
+    <script src="js/main.js?v=fleet1"></script>
   </body>
 </html>
