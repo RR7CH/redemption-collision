@@ -2384,10 +2384,22 @@ button {
   display: flex;
   gap: 24px;
   width: max-content;
-  animation: reviewScroll 30s linear infinite;
+  padding-right: 24px;
 }
-.reviews-track:hover {
-  animation-play-state: paused;
+.reviews-track.looping { animation: reviewScroll 42s linear infinite; }
+.reviews-track.looping.paused { animation-play-state: paused }
+@media (hover: hover) {
+  .reviews-track.looping:hover { animation-play-state: paused }
+}
+@media (max-width: 768px) {
+  .reviews-track-wrapper { padding-left: 7vw }
+  .reviews-track.looping { animation: readReviews 27s ease-in-out infinite }
+}
+@keyframes readReviews {
+  0%, 30% { transform: translateX(0) }
+  33.333%, 63% { transform: translateX(calc(-100% / 6)) }
+  66.667%, 97% { transform: translateX(calc(-100% / 3)) }
+  100% { transform: translateX(-50%) }
 }
 @keyframes reviewScroll {
   0% {
@@ -2402,8 +2414,7 @@ button {
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 10px;
   padding: 20px 24px;
-  min-width: 320px;
-  max-width: 320px;
+  width: min(86vw, max(355px, calc(100vw / 3 - 24px)));
   flex-shrink: 0;
 }
 .review-card-top {
@@ -3367,7 +3378,7 @@ button {
 }
 
 /* Commercial services and shop resources */
-.shop-resources, .review-controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:1.2rem; padding:1rem; color:white }
+.shop-resources { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:1.2rem; padding:1rem; color:white }
 .shop-resources a { color:inherit; text-decoration:underline; text-underline-offset:.25em }
 @media(min-width:769px) and (max-width:1040px) {
   .main-nav { gap:12px }
@@ -3386,12 +3397,6 @@ button {
 .claim-brands ul { display:flex; flex-wrap:wrap; gap:12px 30px; justify-content:center; padding:0; margin:22px auto; list-style:none }
 .claim-brands li { color:#143d80; font:700 1.25rem var(--font-heading) }
 .claim-brands a { color:#1244c8; font-weight:700 }
-.reviews-banner::before,.reviews-banner::after { display:none }
-.reviews-track-wrapper { max-width:680px; margin:auto; padding:0 16px 26px }
-.reviews-track { animation:none; width:100%; display:grid }
-.reviews-track .review-card { min-width:0; max-width:none; width:100% }
-.review-controls button { width:44px; height:44px; color:white; background:#143d80; border:1px solid #628bcd; border-radius:50%; font-size:22px; cursor:pointer }
-.review-controls button:hover { background:#1244c8 }
 @media(max-width:700px){
   .signs .fleet-card { grid-template-columns:1fr; gap:16px; padding:0 0 20px }
   .fleet-card > div:last-child { padding:0 24px 0 16px }
@@ -3412,3 +3417,143 @@ button {
 .estimate-handoff textarea { width:100%; background:white; color:#102443; padding:8px; margin:8px 0 }
 .estimate-handoff a,.estimate-handoff button:not([hidden]) { display:inline-block; padding:12px; background:#1244c8; color:white; border:none; border-radius:6px; margin:6px 0; cursor:pointer }
 .estimate-handoff small { display:block }
+
+.review-toggle {
+  display: block;
+  margin: 12px auto 0;
+  padding: 10px 18px;
+  color: white;
+  background: #15233b;
+  border: 1px solid #47648e;
+  border-radius: 22px;
+  cursor: pointer;
+  font: 600 .875rem var(--font-body);
+}
+.review-toggle[hidden] { display: none }
+.reviews-track-wrapper:has(.reviews-track:not(.looping)) { overflow-x: auto }
+@media (max-width: 700px) {
+  .reviews-banner::before, .reviews-banner::after { width: 14px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-toggle, .review-card[aria-hidden] { display: none }
+  .reviews-track-wrapper { padding-left: 0 }
+  .reviews-track { width: 100%; justify-content: center; padding: 12px 0 }
+}
+
+/* Bridge the hover gap between Services and its flyout. */
+.main-nav .nav-dropdown::before {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 16px;
+}
+.main-nav .nav-dropdown-menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  width: 440px;
+  background: #0b1220;
+  border-radius: 12px;
+  box-shadow: 0 16px 38px #0006;
+}
+.main-nav .nav-dropdown-menu a {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  min-height: 44px;
+  white-space: normal;
+  text-align: left;
+  color: #e6efff !important;
+  background: #151f31;
+  border-radius: 6px;
+  font: 500 .93rem/1.3 var(--font-heading);
+  text-transform: none;
+}
+.main-nav .nav-dropdown-menu .menu-estimate { background: #1244c8 }
+.main-nav .nav-dropdown-menu .menu-overview { background: #253d61 }
+.main-nav .nav-dropdown-menu a:is(:hover,:focus-visible) { background: #2458dd }
+@media (min-width: 769px) {
+  .main-nav .nav-dropdown-menu { padding: 10px }
+}
+@media (max-width: 768px) {
+  .main-nav .nav-dropdown::before { display: none }
+  .main-nav .nav-dropdown-menu { width: 100% }
+  .main-nav .nav-dropdown.open .nav-dropdown-menu { padding: 6px }
+  .main-nav .nav-dropdown-menu a { font-size: .86rem; padding: 8px }
+}
+
+.service-guide { background: #080d15; color: #fff; padding-bottom: 48px }
+.guide-intro {
+  padding: 128px 0 44px;
+  background: linear-gradient(90deg,#060d1a 10%,#071224ef 43%,#050e1940),
+    url("../images/gallery/civic-inprogress.jpg") right 48% / 65% auto no-repeat;
+}
+.guide-intro h1 {
+  max-width: 700px;
+  font: 700 clamp(2rem,4vw,3.35rem)/1.12 var(--font-heading);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.guide-intro p { max-width: 490px; color: #d5e0f1; margin: 18px 0 24px }
+.guide-actions, .guide-shortcuts { display: flex; flex-wrap: wrap; gap: 12px }
+.service-guide .guide-shortcuts { padding-block: 24px }
+.guide-shortcuts a {
+  text-align: center;
+  flex: 1 0 auto;
+  padding: 11px 12px;
+  background: #152139;
+  border: 1px solid #32486c;
+  border-radius: 6px;
+  font: 500 1rem/1.3 var(--font-heading);
+  color: #edf4ff;
+}
+.guide-shortcuts a:is(:hover,:focus-visible) { background: #1244c8 }
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 20px;
+  align-items: start;
+}
+.guide-card {
+  scroll-margin-top: 104px;
+  overflow: hidden;
+  background: #111b2b;
+  border: 1px solid #283750;
+  border-radius: 12px;
+}
+.guide-card:target { border-color: #78afff }
+.guide-card img, .guide-finance { width: 100%; height: 175px; object-fit: cover; display: block }
+.guide-finance {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(125deg,#102753,#134ad3);
+  font: 600 2rem var(--font-heading);
+}
+.guide-copy { padding: 20px }
+.guide-copy h2 a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  font: 600 1.45rem/1.25 var(--font-heading);
+}
+.guide-copy h2 span, .guide-copy h2 a:hover { color: #85b6ff }
+.guide-copy .guide-example { margin: 8px 0 0; color: #d9e4f6; line-height: 1.45 }
+.guide-copy summary { cursor: pointer; padding: 13px 0; color: #bccfeb; font-size: .92rem }
+.guide-copy p, .guide-copy li { font-size: .94rem; color: #d4dff0 }
+.guide-copy ul { padding: 12px 0 18px 20px; list-style: disc }
+.guide-copy .btn { width: 100%; padding: 12px; font-size: .95rem }
+@media (max-width: 960px) {
+  .guide-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .guide-intro { background-size: cover; background-position: center }
+}
+@media (max-width: 648px) {
+  .guide-intro { padding: 100px 0 26px; background-image: linear-gradient(#060d1ac9,#060d1aef),url("../images/gallery/civic-inprogress.jpg") }
+  .guide-intro h1 { font-size: 1.85rem }
+  .guide-intro p { margin: 12px 0 16px; font-size: .95rem }
+  .guide-actions, .guide-shortcuts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+  .guide-actions .btn, .guide-shortcuts a { padding: 12px 4px; font-size: .88rem; letter-spacing: 0 }
+  .guide-grid { grid-template-columns: 1fr; gap: 14px }
+  .guide-copy { padding: 14px 16px }
+  .guide-card img, .guide-finance { height: 126px }
+}

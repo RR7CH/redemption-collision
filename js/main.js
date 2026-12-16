@@ -2,6 +2,15 @@
 const toggle = document.querySelector(".mobile-toggle");
 const nav = document.querySelector(".main-nav");
 
+// Keep the overview reachable on touch devices where Services toggles the menu.
+const servicesMenu = nav?.querySelector(".nav-dropdown-menu");
+if (servicesMenu) {
+  servicesMenu.insertAdjacentHTML("beforeend", `
+    <a class="menu-overview" href="/services">All services →</a>
+    <a class="menu-estimate" href="/#estimate">Free estimate →</a>
+  `);
+}
+
 if (toggle && nav) {
   if (!nav.id) nav.id = "primary-navigation";
   toggle.setAttribute("aria-controls", nav.id);
@@ -327,17 +336,20 @@ repairVideos.forEach(video => {
   video.addEventListener("pause", () => video.classList.remove("playing"));
 });
 
-const reviewControls = document.querySelector(".review-controls");
-if (reviewControls) {
-  const cards = document.querySelectorAll(".reviews-track .review-card");
-  let current = 0;
-  function showReview(index) {
-    current = (index + cards.length) % cards.length;
-    cards.forEach((card, position) => { card.hidden = current !== position; });
-    reviewControls.querySelector("span").textContent = (current + 1) + " / " + cards.length;
+const reviewTrack = document.querySelector(".reviews-track");
+const reviewToggle = document.querySelector(".review-toggle");
+if (reviewTrack && reviewToggle) {
+  // Repeat the strip visually, keeping only the originals accessible.
+  const originals = Array.from(reviewTrack.children);
+  for (const card of originals) {
+    const copy = card.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    reviewTrack.append(copy);
   }
-  reviewControls.querySelectorAll("button").forEach((button, index) => {
-    button.addEventListener("click", () => showReview(current + (index ? 1 : -1)));
+  reviewTrack.classList.add("looping");
+  reviewToggle.hidden = false;
+  reviewToggle.addEventListener("click", () => {
+    const paused = reviewTrack.classList.toggle("paused");
+    reviewToggle.textContent = paused ? "Play reviews" : "Pause reviews";
   });
-  showReview(0);
 }
