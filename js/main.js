@@ -345,5 +345,7 @@ if (reviewTrack) {
     copy.setAttribute("aria-hidden", "true");
     reviewTrack.append(copy);
   }
+  // Keep the original 14 seconds per card as the list grows.
+  reviewTrack.style.animationDuration = `${originals.length * 14}s`;
   reviewTrack.classList.add("looping");
 }
