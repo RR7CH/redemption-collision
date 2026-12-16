@@ -2387,20 +2387,6 @@ button {
   padding-right: 24px;
 }
 .reviews-track.looping { animation: reviewScroll 42s linear infinite; }
-.reviews-track.looping.paused { animation-play-state: paused }
-@media (hover: hover) {
-  .reviews-track.looping:hover { animation-play-state: paused }
-}
-@media (max-width: 768px) {
-  .reviews-track-wrapper { padding-left: 7vw }
-  .reviews-track.looping { animation: readReviews 27s ease-in-out infinite }
-}
-@keyframes readReviews {
-  0%, 30% { transform: translateX(0) }
-  33.333%, 63% { transform: translateX(calc(-100% / 6)) }
-  66.667%, 97% { transform: translateX(calc(-100% / 3)) }
-  100% { transform: translateX(-50%) }
-}
 @keyframes reviewScroll {
   0% {
     transform: translateX(0);
@@ -3418,25 +3404,12 @@ button {
 .estimate-handoff a,.estimate-handoff button:not([hidden]) { display:inline-block; padding:12px; background:#1244c8; color:white; border:none; border-radius:6px; margin:6px 0; cursor:pointer }
 .estimate-handoff small { display:block }
 
-.review-toggle {
-  display: block;
-  margin: 12px auto 0;
-  padding: 10px 18px;
-  color: white;
-  background: #15233b;
-  border: 1px solid #47648e;
-  border-radius: 22px;
-  cursor: pointer;
-  font: 600 .875rem var(--font-body);
-}
-.review-toggle[hidden] { display: none }
 .reviews-track-wrapper:has(.reviews-track:not(.looping)) { overflow-x: auto }
 @media (max-width: 700px) {
   .reviews-banner::before, .reviews-banner::after { width: 14px }
 }
 @media (prefers-reduced-motion: reduce) {
-  .review-toggle, .review-card[aria-hidden] { display: none }
-  .reviews-track-wrapper { padding-left: 0 }
+  .review-card[aria-hidden] { display: none }
   .reviews-track { width: 100%; justify-content: center; padding: 12px 0 }
 }
 

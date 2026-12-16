@@ -337,8 +337,7 @@ repairVideos.forEach(video => {
 });
 
 const reviewTrack = document.querySelector(".reviews-track");
-const reviewToggle = document.querySelector(".review-toggle");
-if (reviewTrack && reviewToggle) {
+if (reviewTrack) {
   // Repeat the strip visually, keeping only the originals accessible.
   const originals = Array.from(reviewTrack.children);
   for (const card of originals) {
@@ -347,9 +346,4 @@ if (reviewTrack && reviewToggle) {
     reviewTrack.append(copy);
   }
   reviewTrack.classList.add("looping");
-  reviewToggle.hidden = false;
-  reviewToggle.addEventListener("click", () => {
-    const paused = reviewTrack.classList.toggle("paused");
-    reviewToggle.textContent = paused ? "Play reviews" : "Pause reviews";
-  });
 }
