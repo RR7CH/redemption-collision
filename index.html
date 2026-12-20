@@ -183,6 +183,14 @@
   }
 ]
     </script>
+    <style>
+      @media (min-width: 801px) {
+        #repair-videos .gallery-strip--video { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      }
+      @media (max-width: 800px) {
+        #repair-videos .gallery-frame--video:first-child { grid-column: 1 / -1; width: min(100%, 290px); justify-self: center; }
+      }
+    </style>
   </head>
   <body>
     <!-- Fixed full-page video background -->
@@ -929,6 +937,18 @@
             <div class="gallery-frame gallery-frame--video">
               <video
                 class="repair-video" controls
+                src="videos/rc-rav4.mp4"
+                poster="videos/rc-rav4-poster.jpg"
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label="2024 Toyota RAV4 front-end repair from teardown through paint and reassembly"
+              ></video>
+            </div>
+            <div class="gallery-frame gallery-frame--video">
+              <video
+                class="repair-video" controls
                 src="videos/rc-front-end-repair.mp4"
                 poster="videos/rc-front-end-repair-poster.jpg"
                 muted
@@ -1014,8 +1034,8 @@
           </a>
           <a class="fleet-card" href="/fleet-accounts">
             <div class="truck-pair">
-              <figure><img src="images/gallery/ram-before.jpg" alt="Ram pickup with front-end damage" loading="lazy"><figcaption>Before</figcaption></figure>
-              <figure><img src="images/gallery/ram-after.jpg" alt="Ram pickup with repaired bumper and headlight" loading="lazy"><figcaption>After</figcaption></figure>
+              <figure><img src="images/gallery/fleet-international-before.jpg" alt="International semi tractor with front-end bodywork in primer" loading="lazy"><figcaption>Before</figcaption></figure>
+              <figure><img src="images/gallery/fleet-international-after.jpg" alt="International semi tractor after paint and front-end repair" loading="lazy"><figcaption>After</figcaption></figure>
             </div>
             <div><h3>Fleet &amp; Commercial Collision Repair</h3>
               <p>Send photos of a damaged unit or talk with us about repairs for your fleet.</p>
